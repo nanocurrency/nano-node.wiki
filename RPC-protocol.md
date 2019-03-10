@@ -2462,6 +2462,9 @@ Request:
   "include_active": "true"   
 }
 ```  
+### Optional "sorting"
+_version 19.0+_   
+Boolean, false by default. Additionally sorts the blocks by their amounts in descending order.   
 
 ## Pending exists  
 _version 8.0+_   
