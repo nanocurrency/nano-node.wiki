@@ -1113,7 +1113,8 @@ Response:
     "online_weight_quorum_percent": "50",   
     "online_weight_minimum": "60000000000000000000000000000000000000",   
     "online_stake_total": "82939414347555434636491651871033324568",   
-    "peers_stake_total": "69026910610720098597176027400951402360"    
+    "peers_stake_total": "69026910610720098597176027400951402360",
+    "peers_stake_required": "60000000000000000000000000000000000000"
 }   
 ```   
 
@@ -1121,6 +1122,11 @@ Response:
 _version 17.0+_ 
 
 Boolean, false by default. If true, add account/ip/rep weight for each peer considered in the summation of *peers_stake_total*.
+
+### Response field "peers_stake_required"
+_version 19.0+_ 
+
+The effective peer stake needed for quorum. Per v19, this field is computed as `max(quorum_delta, online_weight_minimum)`
 
 ## Delegators  
 _version 8.0+_   
