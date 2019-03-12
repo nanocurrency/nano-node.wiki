@@ -249,7 +249,7 @@ Response:
 ```
 ### Optional "index"  
 _version 18.0+_  
-unset by default. Indicates which index to create account for starting with 0
+unset by default. Indicates which index to create account for starting with 0  
 Request:  
 ```
 {  
