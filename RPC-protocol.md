@@ -310,6 +310,7 @@ Response:
             "type": "send",   
             "account": "xrb_38ztgpejb7yrm7rr586nenkn597s3a1sqiy3m3uyqjicht7kzuhnihdk6zpz",   
             "amount": "80000000000000000000000000000000000",   
+            "local_timestamp": "1551532723",   
             "hash": "80392607E85E73CC3E94B4126F24488EBDFEB174944B890C97E8F36D89591DC5"   
         }   
     ],   
