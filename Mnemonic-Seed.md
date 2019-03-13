@@ -8,6 +8,7 @@ The seed "ed25519 seed" is used which makes wallets compatible with each other. 
 # Demo Examples
 
 https://github.com/roosmaa/nano-bip39-demo
+
 https://github.com/joltwallet/bip-mnemonic
 
 
