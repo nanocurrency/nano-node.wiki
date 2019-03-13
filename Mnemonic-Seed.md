@@ -3,6 +3,13 @@ Nano's private key(s) from mnemonic derivation follows the BIP[39](https://githu
 
 `44'/165'/0'` derives the first private key, `44'/165'/1'` derives the second private key, and so on.
 
+The seed "ed25519 seed" is used which makes wallets compatible with each other. This was chosen due to it being used by the Ledger Nano implementation.
+
+# Demo Examples
+
+https://github.com/roosmaa/nano-bip39-demo
+https://github.com/joltwallet/bip-mnemonic
+
 
 # Test Vectors
 Given 24-Word Mnemonic:
