@@ -30,4 +30,5 @@ Send to an address with amount, label and message
 
 ### Process a JSON blob block
 (to be sent as the `block` argument to the RPC call `process`)
+
     xrbblock:<blob>
