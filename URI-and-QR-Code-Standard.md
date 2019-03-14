@@ -1,6 +1,6 @@
 Note: `amount` values should always be in RAW.
 
-## Send to an address
+### Send to an address
 
     xrb:xrb_<encoded address>[?][amount=<raw amount>][&][label=<label>][&][message=<message>]
 
@@ -20,13 +20,13 @@ Send to an address with amount, label and message
 
     xrb:xrb_3wm37qz19zhei7nzscjcopbrbnnachs4p1gnwo5oroi3qonw6inwgoeuufdp?amount=10&label=Developers%20Fund&message=Donate%20Now
 
-## Private Key Import
+### Private Key Import
 
     xrbkey:<encoded private key>[?][label=<label>][&][message=<message>]
 
-## Seed Import
+### Seed Import
 
     xrbseed:<encoded seed>[?][label=<label>][&][message=<message>][&][lastindex=<index>]
 
-## Process a JSON blob block (to be sent as the `block` argument to the RPC call `process`)
+### Process a JSON blob block (to be sent as the `block` argument to the RPC call `process`)
     xrbblock:<blob>
