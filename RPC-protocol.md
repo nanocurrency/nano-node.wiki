@@ -1468,7 +1468,7 @@ Parameters for **state block**:
 
 ### Optional "json_block"  
 _version 19.0+_  
-Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
+Default "false". If "true", "block" in the response will contain a JSON subtree instead of a JSON string.
 
 ### Examples
 
