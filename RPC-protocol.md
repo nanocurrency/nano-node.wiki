@@ -620,7 +620,7 @@ Request:
 ```  
 
 ### Optional "sorting"
-_version 19.0+_
+_version 19.0+_    
 Boolean, false by default. Additionally sorts each account's blocks by their amounts in descending order.
 
 ## Available supply  
