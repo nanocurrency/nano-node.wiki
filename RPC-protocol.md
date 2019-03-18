@@ -963,7 +963,7 @@ Response:
 ```
 
 ## Chain  
-Returns a consecutive list of block hashes in the account chain starting at **block** up to **count**. Will list all blocks back to the open block of this chain when count is set to "-1". The requested block hash is included in the answer.  
+Returns a consecutive list of block hashes in the account chain starting at **block** back to **count** (direction from frontier back to open block, from newer blocks to older). Will list all blocks back to the open block of this chain when count is set to "-1". The requested block hash is included in the answer.  
 Request:  
 ```
 {  
@@ -985,7 +985,7 @@ _version 18.0+_
 Number, 0 by default. Return the account chain block hashes **offset** by the specified number of blocks    
 ### Optional "reverse"  
 _version 18.0+_   
-Boolean, false by default. Returns a list of block hashes in the account chain ending at **block** up to **count** (equal to [successors](#successors))    
+Boolean, false by default. Returns a list of block hashes in the account chain starting at **block** up to **count** (direction from open block up to frontier, from older blocks to newer). Equal to [successors](#successors)    
 
 ## Confirmation active  
 _version 16.0+_   
@@ -2323,7 +2323,7 @@ Response:
 
 
 ## Successors  
-Returns a list of block hashes in the account chain ending at **block** up to **count**  
+Returns a list of block hashes in the account chain starting at **block** up to **count** (direction from open block up to frontier, from older blocks to newer)  
 Request:  
 ```
 {  
@@ -2345,7 +2345,7 @@ _version 18.0+_
 Number, 0 by default. Return the account chain block hashes **offset** by the specified number of blocks    
 ### Optional "reverse"  
 _version 18.0+_   
-Boolean, false by default. Returns a consecutive list of block hashes in the account chain starting at **block** up to **count** (equal to [chain](#chain))    
+Boolean, false by default. Returns a consecutive list of block hashes in the account chain starting at **block** back to **count** (direction from frontier back to open block, from newer blocks to older). Equal to [chain](#chain)    
 
 ## Retrieve node versions 
 Returns version information for RPC, Store, Protocol (network) & Node (Major & Minor version)  
