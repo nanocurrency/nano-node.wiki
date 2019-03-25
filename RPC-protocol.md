@@ -2349,7 +2349,7 @@ Boolean, false by default. Returns a consecutive list of block hashes in the acc
 
 ## Retrieve node versions 
 Returns version information for RPC, Store, Protocol (network) & Node (Major & Minor version)  
-_RPC Version always retruns "1" as of 01/11/2018_  
+_RPC Version always returns "1" as of 01/11/2018_  
 Request:  
 ```
 {  
