@@ -261,7 +261,7 @@ Request:
 
 ### Optional "work"  
 _version 9.0+_  
-Boolean, false by default. Disables work generation after creating account  
+Boolean, true by default. Setting false disables work generation after creating account  
 Request:  
 ```
 {  
