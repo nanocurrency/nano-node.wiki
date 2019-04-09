@@ -161,4 +161,4 @@ Prevent periodic cleaning of unchecked table
 Prevent drop of all unchecked entries at node/wallet start
 
 ### --fast_bootstrap
-Increase bootstrap processor limits to allow more blocks before hitting full state and verify/write more per database call
+Increase bootstrap processor limits to allow more blocks before hitting full state and verify/write more per database call. Also disable deletion of processed unchecked blocks
