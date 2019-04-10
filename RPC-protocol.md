@@ -195,7 +195,8 @@ Response:
     "balance": "235580100176034320859259343606608761791",   
     "modified_timestamp": "1501793775",   
     "block_count": "33",   
-    "confirmation_height" : "28"    # version 19.0+ only
+    "confirmation_height" : "28",    # version 19.0+ only
+    "account_version": "1"   
 }
 ```
 
