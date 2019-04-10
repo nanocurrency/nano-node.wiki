@@ -50,7 +50,7 @@ If you get a lot of failures, such as "frontier_req.begin" failing, make sure AC
 
 Communication is the key to working together efficiently. A good way to get in touch with the developers is to join the development channel on [Discord](https://chat.nano.org/). If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea. 
 
-**Do NOT discuss potential security vulnerabilities on the issue tracker, public forums or open discussion channels**
+**Do NOT discuss potential security vulnerabilities on the issue tracker, public forums or open discussion channels.** For issues of this nature, please contact bugs@nano.org with the details so it can be assessed and handled privately. Depending on the severity of the issue it may qualify for a bounty from the Nano Foundation.
 
 Nano is a friendly community, please help us keep it that way!
 
