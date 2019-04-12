@@ -1446,7 +1446,7 @@ NOTE: The "count" option is ignored if "sorting" is specified
 
 ## Offline signing  (create block)
 _enable_control required, version 9.0+_  
-Creates a json representations of new block based on input data & signed with **private key** or **account** in *wallet**  
+Creates a json representations of new block based on input data & signed with **private key** or **account** in **wallet**  
    
 
 Request sample for **state block**:  
