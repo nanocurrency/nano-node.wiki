@@ -1043,8 +1043,19 @@ Response:
 }
 ```   
 ### Optional "hash"  
-Valid block hash but cannot be **root**, filters return for only the provided hash.   
+Valid block hash, filters return for only the provided hash. If there is no confirmation available for that hash anymore, the following return can be expected:  
+```  
+`{  
+    "confirmation_stats": {  
+        "count": "0"  
+    },  
+    "confirmations": ""  
+} `  
+```  
 
+If the block is unknown on the node, the following error will be returned:  
+```"error": "Invalid block hash"```  
+ 
 ## Confirmation info  
 _version 16.0+_   
 Returns info about active election by **root**. Including announcements count, last winner (initially local ledger block), total tally of voted representatives, concurrent blocks with tally & block contents for each  
