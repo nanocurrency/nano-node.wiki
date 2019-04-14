@@ -1043,7 +1043,7 @@ Response:
 }
 ```   
 ### Optional "hash"  
-Cannot be root, returns stats for only the provided hash.   
+Valid block hash but cannot be **root**, filters return for only the provided hash.   
 
 ## Confirmation info  
 _version 16.0+_   
