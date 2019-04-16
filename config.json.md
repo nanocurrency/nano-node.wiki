@@ -52,7 +52,7 @@
             "xrb_1hza3f7wiiqa7ig3jczyxj5yo86yegcmqk3criaz838j91sxcckpfhbhhra1"
         ],
         "online_weight_minimum": "60000000000000000000000000000000000000", // Online weight minimum required to confirm block
-        "online_weight_quorum": "50", // Percentage of votes required to rollback blocks
+        "online_weight_quorum": "50", // Percentage of votes required to attempt a rollback of blocks
         "password_fanout": "1024", 
         "io_threads": "4", 
         "work_threads": "4", // PoW work threads. By deafault all available CPU threads, set lower value for 24/7 services
