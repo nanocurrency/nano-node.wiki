@@ -38,7 +38,7 @@
         "vote_minimum": "1000000000000000000000000000000000",// Prevents voting if delegated weight is under this threshold
         "work_peers": "", // Delegate a node your hash work, you need to get RPC access to that node
         "preconfigured_peers": [ // List of defaults peers to connect on boot
-            "rai.raiblocks.net",
+            "peering.nano.org",
             "::ffff:138.201.94.249"
         ],
         "preconfigured_representatives": [ // List of defaults representatives, which you delegate voting weight, of your wallet
