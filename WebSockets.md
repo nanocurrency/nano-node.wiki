@@ -12,7 +12,7 @@ A sample client is available at https://github.com/cryptocode/nano-websocket-sam
 ## Configuration
 A new "websocket" entry is added to config.json:
 
-```
+```json
 "node": {
     "websocket": {
         "enable": "true",
@@ -27,7 +27,7 @@ With the above configuration, localhost clients should connect to `ws://[::1]:70
 ## Subscribe and unsubscribe
 To subscribe to all confirmed blocks:
 
-```
+```json
 {
 	"action": "subscribe",
 	"topic": "confirmation"
@@ -35,7 +35,7 @@ To subscribe to all confirmed blocks:
 ```
 
 To unsubscribe:
-```
+```json
 {
 	"action": "unsubscribe",
 	"topic": "confirmation"
@@ -47,7 +47,7 @@ Future versions may include account filtering and additional topics.
 ### Optional acknowledgement
 All WebSocket actions can request an acknowledgement.
 
-```
+```json
 {
 	"action": "subscribe", 
 	"topic": "confirmation", 
@@ -58,7 +58,7 @@ All WebSocket actions can request an acknowledgement.
 
 If the subscription succeeds, the following message will be sent back (note that no message ordering is guaranteed):
 
-```
+```json
 {
 	"ack": "subscribe",
 	"time": "1552766057328",
@@ -75,7 +75,7 @@ If the subscription succeeds, the following message will be sent back (note that
 * Subtype is part of block (if it's a state block)
 * There is no "is_send" property since "subtype" signifies the intent for state blocks.
 
-```
+```json
 {
 	"topic": "confirmation",
 	"time": "1552766057328",
@@ -85,7 +85,7 @@ If the subscription succeeds, the following message will be sent back (note that
 	    "hash": "3E746498A3DBF5DF9CB498E00B8C9B20769112498E35EF23B3C0EF46DCF192EA",
 	    "block": {
 	        "type": "state",
-	        "subtype": "send"
+	        "subtype": "send",
 	        "account": "xrb_16c4ush661bbn2hxc6iqrunwoyqt95in4hmw6uw7tk37yfyi77s7dyxaw8ce",
 	        "previous": "21EE146C2EAD2CA30D84C43A5EEF4BCEC90F103E45905F254336E8CF591330D3",
 	        "representative": "xrb_3dmtrrws3pocycmbqwawk6xs7446qxa36fcncush4s1pejk16ksbmakis32c",
@@ -98,3 +98,28 @@ If the subscription succeeds, the following message will be sent back (note that
     }
 }
 ```
+
+## Optional filters
+Some websocket topics support filters. Note that, if **empty** `options` are supplied (see examples below), an empty filter will be used and nothing will be broadcasted.
+
+### Confirmation filters
+Filters for **confirmation** can be used to subscribe only to selected accounts. Once filters are given, blocks from accounts that do not match the options are not broadcasted.
+
+**Note that legacy blocks are never broadcasted if filters are given, even if they match the accounts.**
+
+```json
+{
+	"action": "subscribe", 
+	"topic": "confirmation", 
+	"options": {
+		"all_local_accounts": true,
+		"accounts": [
+			"xrb_16c4ush661bbn2hxc6iqrunwoyqt95in4hmw6uw7tk37yfyi77s7dyxaw8ce",
+			"nano_3dmtrrws3pocycmbqwawk6xs7446qxa36fcncush4s1pejk16ksbmakis32c"
+		]
+	}
+}
+```
+
+* When `all_local_accounts` is set to **true**, blocks that mention accounts in any wallet will be broadcasted.
+* `accounts` is a list of additional accounts to subscribe to. Both prefixes are supported. No error is shown if an account is invalid.
