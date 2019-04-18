@@ -68,6 +68,8 @@ If the subscription succeeds, the following message will be sent back (note that
 
 ## Sample result
 
+### Confirmation
+
 **Note the differences from the HTTP callback:**
 
 * The "block" contains JSON instead of an escaped string. This makes parsing easier.
@@ -99,8 +101,26 @@ If the subscription succeeds, the following message will be sent back (note that
 }
 ```
 
+### Vote
+
+```json
+{
+  "topic": "vote",
+  "time": "1554995525343",
+  "message": {
+    "account": "xrb_1n5aisgwmq1oibg8c7aerrubboccp3mfcjgm8jaas1fwhxmcndaf4jrt75fy",
+    "signature": "1950700796914893705657789944906107642480343124305202910152471520450456881722545967829502369630995363643731706156278026749554294222131169148120786048025353",
+    "sequence": "855471574",
+    "blocks": [
+      "6FB9DE5D7908DEB8A2EA391AEA95041587CBF3420EF8A606F1489FECEE75C869"
+    ]
+  }
+}
+```
+
 ## Optional filters
-Some websocket topics support filters. Note that, if **empty** `options` are supplied (see examples below), an empty filter will be used and nothing will be broadcasted.
+
+Some topics support filters. Note that, if **empty** `options` are supplied (see examples below), an empty filter will be used and nothing will be broadcasted.
 
 ### Confirmation filters
 Filters for **confirmation** can be used to subscribe only to selected accounts. Once filters are given, blocks from accounts that do not match the options are not broadcasted.
@@ -109,8 +129,8 @@ Filters for **confirmation** can be used to subscribe only to selected accounts.
 
 ```json
 {
-	"action": "subscribe", 
-	"topic": "confirmation", 
+	"action": "subscribe",
+	"topic": "confirmation",
 	"options": {
 		"all_local_accounts": true,
 		"accounts": [
@@ -122,4 +142,21 @@ Filters for **confirmation** can be used to subscribe only to selected accounts.
 ```
 
 * When `all_local_accounts` is set to **true**, blocks that mention accounts in any wallet will be broadcasted.
-* `accounts` is a list of additional accounts to subscribe to. Both prefixes are supported. No error is shown if an account is invalid.
+* `accounts` is a list of additional accounts to subscribe to. Both prefixes are supported.
+
+### Vote filters
+
+Filters for **votes** can be used to subscribe only to votes from selected representatives. Once filters are given, votes from representatives that do not match the options are not broadcasted.
+
+```json
+{
+	"action": "subscribe",
+	"topic": "vote",
+	"options": {
+		"representatives": [
+			"xrb_16c4ush661bbn2hxc6iqrunwoyqt95in4hmw6uw7tk37yfyi77s7dyxaw8ce",
+			"nano_3dmtrrws3pocycmbqwawk6xs7446qxa36fcncush4s1pejk16ksbmakis32c"
+		]
+	}
+}
+```
