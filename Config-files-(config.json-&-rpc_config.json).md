@@ -96,7 +96,7 @@
     }
 ```
 
-## Structure of RPC configuration file (rpc_config.json)
+## Structure of RPC configuration file (rpc_config.json) v19.0+
 ```
 {
     "address": "::ffff:127.0.0.1", // Allowed IP for RPC connection
