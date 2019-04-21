@@ -1,5 +1,5 @@
 
-## Structure of configuration file
+## Structure of configuration file (config.json)
  ```javascript
    {
     "version": "(int)", // Wallet version
@@ -80,14 +80,13 @@
         },
     },
     "rpc": {
-        "address": "::ffff:127.0.0.1", // Allowed IP for RPC connection
-        "port": "7076", // Default RPC port
-        "enable_control": "true", // Enable particular RPC command like: send, account_create, etc...
-        "frontier_request_limit": "16384", 
-        "chain_request_limit": "16384",
-        "max_json_depth": "20" // prevent JSON overflow. Default recommended
+        "enable_sign_hash": "true",
+        "max_work_generate_difficulty": "ffffffffc0000000",
+        "version": "1",
+        "rpc_path": "C:\\Users\\Wesley\\Documents\\raiblocks\\build\\Debug\\nano_rpc.exe", // if rpc_in_process is false this points to the nano_rpc executable which is run out of process
+        "rpc_in_process": "true" // Whether the rpc server is run as part of the nano_node process (if true rpc_path not used)
     },
-    "rpc_enable": "true", // Enable or disable RPC
+    "rpc_enable": "true", // Enable (in-process or child process) or disable RPC (Out of process rpc servers can still be used if launched manually)
     "opencl_enable": "false", // Enable GPU hashing
     "opencl": {
         "platform": "0", // Platform ID
@@ -96,7 +95,23 @@
     }
     }
 ```
-## Where is the configuration file located? 
+
+## Structure of RPC configuration file (rpc_config.json)
+```
+{
+    "address": "::ffff:127.0.0.1", // Allowed IP for RPC connection
+    "port": "7076", // Default RPC port
+    "enable_control": "true", // Enable particular RPC command like: send, account_create, etc...
+    "max_json_depth": "20" // prevent JSON overflow. Default recommended
+    "version": "1",
+    "max_request_size": "33554432",
+    "io_threads": "8", // Number of threads listening to RPC requests
+    "ipc_port": "46000",       // Must match port in ipc -> tcp of node config file
+    "num_ipc_connections": "8" // Max number of connections with nano_node
+}
+```
+
+## Where are the configuration files located? 
 
 ###  Windows
 ```bash
@@ -111,7 +126,7 @@ C:\Users\<user>\AppData\Local\Nano\
 /home/<user>/Nano/
 ```
 
-## Configuration Options
+## Configuration Options (config.json)
 ### work_peers
 Used when offloading work generation to another node or service. Format must be ipv6, preceded by ::ffff: if ipv4, hostnames are not allowed at this time. Calls are made to the ip:port designated using the standard RPC format [work_generate](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol#work-generate) 
 ```javascript
