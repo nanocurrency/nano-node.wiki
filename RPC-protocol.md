@@ -628,6 +628,10 @@ Request:
 _version 19.0+_    
 Boolean, false by default. Additionally sorts each account's blocks by their amounts in descending order.
 
+### Optional "include_only_confirmed"
+_version 19.0+_
+Boolean, false by default. Only returns block which have their confirmation height set or are undergoing confirmation height processing.
+
 ## Available supply  
 Returns how many rai are in the public supply  
 Request:  
@@ -2511,6 +2515,10 @@ Request:
 _version 19.0+_   
 Boolean, false by default. Additionally sorts the blocks by their amounts in descending order.   
 
+### Optional "include_only_confirmed"
+_version 19.0+_
+Boolean, false by default. Only returns block which have their confirmation height set or are undergoing confirmation height processing.
+
 ## Pending exists  
 _version 8.0+_   
 Check whether block is pending by **hash**  
@@ -2527,6 +2535,22 @@ Response:
   "exists" : "1"
 }
 ```
+
+### Optional "include_active"
+_version 15.0+_   
+Boolean, false by default. Include active blocks without finished confirmations 
+Request:  
+```
+{  
+  "action": "pending_exists",  
+  "hash": "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F" 
+  "include_active": "true"   
+}
+```  
+
+### Optional "include_only_confirmed"
+_version 19.0+_
+Boolean, false by default. Only returns hashes which have their confirmation height set or are undergoing confirmation height processing.
 
 ## Unchecked blocks  
 _version 8.0+_   
@@ -3071,6 +3095,10 @@ Request:
   "include_active": "true"   
 }
 ```  
+
+### Optional "include_only_confirmed"
+_version 19.0+_
+Boolean, false by default. Only returns block which have their confirmation height set or are undergoing confirmation height processing.
 
 ## Wallet republish  
 _enable_control required, version 8.0+_   
