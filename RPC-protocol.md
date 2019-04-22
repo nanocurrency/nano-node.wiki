@@ -47,6 +47,7 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
 * Confirmation
     * [Confirm block](#block-confirm)
     * [Active confirmations](#confirmation-active)
+    * [Confirmation height currently processing](#Confirmation-height-currently-processing)
     * [Confirmation history](#confirmation-history)
     * [Confirmation info](#confirmation-info)
     * [Confirmation quorum](#confirmation-quorum)
@@ -1008,6 +1009,22 @@ Response:
    
 ### Optional "announcements"  
 Number, 0 by default. Returns only active elections with equal or higher announcements count. Useful to find long running elections   
+
+## Confirmation height currently processing
+_version 19.0+_
+Returns the hash of the block which is having the confirmation height set for, error otherwise. Debug/Unstable. When a block is being confirmed, it must confirm all blocks in the chain below and iteratively follow all receive blocks. This can take a long time, so it can be useful to find which block was the original being confirmed.
+Request:  
+```
+{  
+  "action": "confirmation_height_currently_processing"      
+}
+```  
+Response:  
+```
+{    
+  "hash": "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F"
+}
+```
 
 ## Confirmation history  
 _version 12.0+  
