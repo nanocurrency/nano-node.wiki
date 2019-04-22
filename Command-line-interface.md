@@ -21,10 +21,13 @@ Start node daemon
 Use the supplied `<path>` as the data directory
 
 ### --debug_block_count
-Display the number of block
+Display the number of blocks
 
 ### --debug_bootstrap_generate
 Generate bootstrap sequence of blocks
+
+### --debug_cemented_block_count
+Display the number of cemented blocks (blocks which are under the confirmation height of their accounts)
 
 ### --debug_dump_online_weight 
 List online weights table and current online_weights value
