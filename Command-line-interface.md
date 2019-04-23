@@ -27,16 +27,13 @@ Display the number of blocks
 Generate bootstrap sequence of blocks
 
 ### --debug_cemented_block_count
-Display the number of cemented blocks (blocks which are under the confirmation height of their accounts)
+_version 19.0+_ Display the number of cemented blocks (blocks which are under the confirmation height of their accounts)
 
 ### --debug_dump_online_weight 
 List online weights table and current online_weights value
 
 ### --debug_dump_representatives
 List representatives and weights
-
-### --debug_frontier_count
-Display the number of accounts
 
 ### --debug_mass_activity
 Generates fake debug activity
