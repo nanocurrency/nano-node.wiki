@@ -26,6 +26,9 @@ Builds and other details for getting setup can be found at: https://beta.nano.or
 ### Release Candidate 1 for V19 (V19 RC1)
 We are currently working towards release of V19 RC1 on the beta network. Once available the builds and details will be announced through our media channels. In addition to any general or integration specific testing, some of the helpful testing activities during the release candidate period have been included below for early reference:
 
+**Upgrade from pre-V18**
+Anyone attempting to upgrade to V19 from versions earlier than V18 will see a long period where the node will not participate on the network and RPC will not be responsive. This is because the sideband upgrade has been changed from a background process to being on the main thread this version.  It is recommended that older nodes are upgraded to V18 before attempting the upgrade to V19 to avoid the service interruption.
+
 **Confirmation Height**
 
 * Items to test:
