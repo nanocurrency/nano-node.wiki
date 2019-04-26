@@ -21,8 +21,8 @@ Builds and other details for getting setup can be found at: https://beta.nano.or
 
 ## Current Release Candidate Testing
 
-### Release Candidate 1 for V19 (V19RC1)
-We are currently working towards release of V19RC1 on the beta network. Once available the builds and details will be announced through our media channels. In addition to any general or integration specific testing, some of the helpful testing activities during the release candidate period have been included below for early reference:
+### Release Candidate 1 for V19 (V19 RC1)
+We are currently working towards release of V19 RC1 on the beta network. Once available the builds and details will be announced through our media channels. In addition to any general or integration specific testing, some of the helpful testing activities during the release candidate period have been included below for early reference:
 
 **Confirmation Height**
 
