@@ -66,4 +66,4 @@ We are currently working towards release of V19 RC1 on the beta network. Once av
 * Keep tracking confirmation times as the vote_generator delay was removed, likely helping reduce confirmation times during lower TPS situations
 
 **Other notes**
-* TCP is not currently enabled with V19RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19RC2+
+* TCP is not currently enabled with V19 RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC2+
