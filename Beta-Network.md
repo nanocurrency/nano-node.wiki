@@ -73,3 +73,5 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 
 **Other notes**
 * TCP is not currently enabled with V19 RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC2+
+* RC2 testing items:
+  - With UDP and TCP being supported, testing for configurations that have port forwarding and NATs without upnp enabled are desirable for both these protocols
