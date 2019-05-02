@@ -32,44 +32,46 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 
 **Confirmation Height**
 
-* Items to test:
-[ ] Verifying RPC commands responsive during upgrade period (confirmation height setting of initial long chains occurs in background so shouldn't interrupt RPC, will take a while so confirmation height values may not show up for a while)
-[ ] Requests to RPC block_confirm with already confirmed blocks will still include that block in confirmation_history and through the callback
-[ ] Requests to block_info and blocks_info should return confirmed true for recently confirmed blocks even during confirmation height upgrade process. Blocks underneath these recent ones may show unconfirmed status during upgrade.
-[ ] Attempt triggering fork resolution on an already confirmed block and monitor elections to ensure they aren't started for that block (ideally an older one that someone without confirmation height enabled wouldn't be trying to trigger an election for)
-* Helpful metrics to capture:
-   [ ] Start upgrade and note start time, immediately publish a new block on a new account and poll account_info for it repeatedly until you see confirmation_height value appear - this is roughly the confirmation height upgrade time 
+Items to test:
+- [ ] Verifying RPC commands responsive during upgrade period (confirmation height setting of initial long chains occurs in background so shouldn't interrupt RPC, will take a while so confirmation height values may not show up for a while)
+- [ ] Requests to RPC block_confirm with already confirmed blocks will still include that block in confirmation_history and through the callback
+- [ ] Requests to block_info and blocks_info should return confirmed true for recently confirmed blocks even during confirmation height upgrade process. Blocks underneath these recent ones may show unconfirmed status during upgrade.
+- [ ] Attempt triggering fork resolution on an already confirmed block and monitor elections to ensure they aren't started for that block (ideally an older one that someone without confirmation height enabled wouldn't be trying to trigger an election for)
+
+Helpful metrics to capture:
+- [ ] Start upgrade and note start time, immediately publish a new block on a new account and poll account_info for it repeatedly until you see confirmation_height value appear - this is roughly the confirmation height upgrade time 
 
 **Dynamic PoW**
 
-* Items to test:
-   - Pending
-* Helpful metrics to capture:
+Items to test:
+- Pending
 
+Helpful metrics to capture:
 - [ ] Capture average work values using the active_difficulty RPC
 
 **Websocket support**
 
-* Items to test:
-   [ ] Configure node to use the websocket callbacks and spam network with a known set of pre-calculated blocks
-* Helpful metrics to capture:
-   [ ] Collect all callbacks from websocket to compare against known spam blocks sent out for any potential gaps
+Items to test:
+- [ ] Configure node to use the websocket callbacks and spam network with a known set of pre-calculated blocks
+
+Helpful metrics to capture:
+- [ ] Collect all callbacks from websocket to compare against known spam blocks sent out for any potential gaps
 
 
 **Nano_ prefix**
 
-* Items to test:
-   [ ] Any services integrating should verify they can properly handle nano_ prefix addresses
+Items to test:
+- [ ] Any services integrating should verify they can properly handle nano_ prefix addresses
 
 **New RPC process**
 
-* Items to test:
-   [ ] Verify RPC is responsive and doesn't spawn new process with default configuration  - verify RPC is responsive to calls, including heavy usage
-   [ ] Update RPC configuration for child process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage
-   [ ] Update RPC configuration for out-of-process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage
+Items to test:
+- [ ] Verify RPC is responsive and doesn't spawn new process with default configuration  - verify RPC is responsive to calls, including heavy usage
+- [ ] Update RPC configuration for child process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage
+- [ ] Update RPC configuration for out-of-process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage
 
 **Confirmation times**
-[ ] Keep tracking confirmation times as the vote_generator delay was removed, likely helping reduce confirmation times during lower TPS situations
+- [ ] Keep tracking confirmation times as the vote_generator delay was removed, likely helping reduce confirmation times during lower TPS situations
 
 **Other notes**
 * TCP is not currently enabled with V19 RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC2+
