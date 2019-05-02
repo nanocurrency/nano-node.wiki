@@ -33,10 +33,10 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 **Confirmation Height**
 
 * Items to test:
-   [ ] Verifying RPC commands responsive during upgrade period (confirmation height setting of initial long chains occurs in background so shouldn't interrupt RPC, will take a while so confirmation height values may not show up for a while)
-   [ ] Requests to RPC block_confirm with already confirmed blocks will still include that block in confirmation_history and through the callback
-   [ ] Requests to block_info and blocks_info should return confirmed true for recently confirmed blocks even during confirmation height upgrade process. Blocks underneath these recent ones may show unconfirmed status during upgrade.
-   [ ] Attempt triggering fork resolution on an already confirmed block and monitor elections to ensure they aren't started for that block (ideally an older one that someone without confirmation height enabled wouldn't be trying to trigger an election for)
+[ ] Verifying RPC commands responsive during upgrade period (confirmation height setting of initial long chains occurs in background so shouldn't interrupt RPC, will take a while so confirmation height values may not show up for a while)
+[ ] Requests to RPC block_confirm with already confirmed blocks will still include that block in confirmation_history and through the callback
+[ ] Requests to block_info and blocks_info should return confirmed true for recently confirmed blocks even during confirmation height upgrade process. Blocks underneath these recent ones may show unconfirmed status during upgrade.
+[ ] Attempt triggering fork resolution on an already confirmed block and monitor elections to ensure they aren't started for that block (ideally an older one that someone without confirmation height enabled wouldn't be trying to trigger an election for)
 * Helpful metrics to capture:
    [ ] Start upgrade and note start time, immediately publish a new block on a new account and poll account_info for it repeatedly until you see confirmation_height value appear - this is roughly the confirmation height upgrade time 
 
@@ -45,7 +45,8 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 * Items to test:
    - Pending
 * Helpful metrics to capture:
-   [ ] Capture average work values using the active_difficulty RPC
+
+- [ ] Capture average work values using the active_difficulty RPC
 
 **Websocket support**
 
