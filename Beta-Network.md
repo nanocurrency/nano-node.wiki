@@ -44,10 +44,10 @@ Helpful metrics to capture:
 **Dynamic PoW**
 
 Items to test:
-- [ ] Spam the network and attempt to saturate it
-- [ ] For low-powered nodes, try publishing some blocks and watch for work values increasing during saturation
-- [ ] Create conditions that would cause blocks to fail confirmation in less than 5 seconds, trigger some sends (noting work values) and then watch for node to do rework and republish the block with new work value after ~ 5s
- - Conditions to slow confirmations could be created with saturating the network with spam or possibly setting a high online_weight_quorum value in config.json
+- [ ] DPT1: Spam the network and attempt to saturate it
+- [ ] DPT2: For low-powered nodes, try publishing some blocks and watch for work values increasing during saturation
+- [ ] DPT3: Create conditions that would cause blocks to fail confirmation in less than 5 seconds, trigger some sends (noting work values) and then watch for node to do rework and republish the block with new work value after ~ 5s
+   - Conditions to slow confirmations could be created with saturating the network with spam or possibly setting a high online_weight_quorum value in config.json
 
 Helpful metrics to capture:
 - [ ] DPM1: Capture average work values using the active_difficulty RPC
