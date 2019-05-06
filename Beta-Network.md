@@ -80,3 +80,4 @@ Items to test:
 * TCP is not currently enabled with V19 RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC2+
 * RC2 testing items:
   - With UDP and TCP being supported, testing for configurations that have port forwarding and NATs without upnp enabled are desirable for both these protocols
+  - New RPC: Test that `--network` and `data_path` command line arguments are transferred correctly to `nano_rpc` when used as child/out of process RPC. Use an incorrect `rpc_path` in `config.json` and confirm that an appropriate error message is displayed. Spam many RPC requests (don't wait to response) with low numbers of `io_threads`, confirm node is still responsive after.
