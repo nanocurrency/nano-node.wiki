@@ -56,6 +56,13 @@ Profile vote verification
 ### --debug_profile_kdf
 Profile kdf function
 
+### --debug_validate_ledger
+_v19.0+_ This currently only does simple validation of the ledger to try and diagnose the following issues (subject to change):
+1. Compares account block count with head sideband height.
+2. Deserialization works for all blocks (might just cause a crash).
+3. Confirmation height is not greater than account block count.
+4. Account head is not a zero hash
+
 ### --debug_verify_profile
 Profile signature verification
 
