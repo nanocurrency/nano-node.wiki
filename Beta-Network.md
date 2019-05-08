@@ -76,6 +76,9 @@ Items to test:
 **Confirmation times**
 - [ ] RPM1: Keep tracking confirmation times as the vote_generator delay was removed, likely helping reduce confirmation times during lower TPS situations
 
+**Fast bootstrap**
+- [ ] FBT1: Attempt bootstrapping from scratch using `--fast-bootstrap` option and report speeds
+
 **Other notes**
 * TCP is not currently enabled with V19 RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC2+
 * RC2 testing items:
