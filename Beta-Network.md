@@ -70,6 +70,9 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 | RPT1 | :heavy_check_mark: Complete | Verify RPC is responsive and doesn't spawn new process with default configuration  - verify RPC is responsive to calls, including heavy usage | **5/12: In process RPC observed behaving as expected with RC 2 build** |
 | RPT2 | Additional testing desired | Update RPC configuration for child process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/12: Child process RPC being used in some testing, still collecting validation of expected behavior** |
 | RPT3 | Additional testing desired | Update RPC configuration for out of node process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/12: Out of node process RPC being used in some testing, still collecting validation of expected behavior** |
+| RPT4 | Additional testing needed | Test that `--network` and `data_path` command line arguments are transferred correctly to `nano_rpc` when used as child/out of process RPC. | |
+| RPT5 | Additional testing needed | Use an incorrect `rpc_path` in `config.json` and confirm that an appropriate error message is displayed. | |
+| RPT6 | Additional testing needed | Spam many RPC requests (don't wait to response) with low numbers of `io_threads`, confirm node is still responsive after. | |
 
 **Confirmation times**
 
@@ -83,8 +86,10 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 |------|--------|---------|---------|
 | FBT1 | Additional tests desired | Attempt bootstrapping from scratch using `--fast_bootstrap` option and report times and final ledger file size (NOTE: using this option doesn't clear unchecked) | **5/12: Additional data for fast bootstrap times and resulting ledger file sizes is desired** |
 
-**Other notes**
-* TCP is not currently enabled with V19 RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC2+
-* RC2 testing items:
-  - With UDP and TCP being supported, testing for configurations that have port forwarding and NATs without upnp enabled are desirable for both these protocols
-  - New RPC: Test that `--network` and `data_path` command line arguments are transferred correctly to `nano_rpc` when used as child/out of process RPC. Use an incorrect `rpc_path` in `config.json` and confirm that an appropriate error message is displayed. Spam many RPC requests (don't wait to response) with low numbers of `io_threads`, confirm node is still responsive after.
+**Networking/TCP**
+
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| NET1 | Additional tests needed | With UDP and TCP being supported, testing for configurations that have port forwarding and NATs without upnp enabled are desirable for both these protocols | |
+
+* TCP is not currently enabled with V19 RC 1 or RC 2 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC 3 or later
