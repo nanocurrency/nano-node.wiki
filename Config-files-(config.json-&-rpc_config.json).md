@@ -78,6 +78,14 @@
                 "io_timeout": "15"
             }
         },
+        "diagnostics": {
+            "txn_tracking": {
+                "enable": "false", // Tracks lmdb transactions
+                "min_read_txn_time": "5000", // Logs stacktrace when read transactions are held longer than this time (milliseconds)
+                "min_write_txn_time": "500", // Logs stacktrace when write transactions are held longer than this time (milliseconds)
+                "ignore_writes_below_block_processor_max_time": "true" // Ignore any block processor writes less than block_processor_max_time
+            }
+        }
     },
     "rpc_enable": "true", // Enable (in-process or child process) or disable RPC. Out of process rpc servers can still be used if launched manually.
     "rpc": {
