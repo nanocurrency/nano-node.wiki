@@ -32,69 +32,56 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 
 **Confirmation Height**
 
-Items to test:
-- [X] CHT1: Verifying RPC commands responsive during upgrade period (confirmation height setting of initial long chains occurs in background so shouldn't interrupt RPC, will take a while so confirmation height values may not show up for a while)
-  - **Status 5/12: Confirmation height updates ongoing and completed for various nodes with no reported cases of impacts to RPC responsiveness**
-- [ ] CHT2: Requests to RPC block_confirm with already confirmed blocks will still include that block in confirmation_history and through the callback
-  - **Status 5/12: At least one successful validation of this case has been done, additional tests are welcome**
-- [ ] CHT3: Requests to block_info and blocks_info should return confirmed true for recently confirmed blocks even during confirmation height upgrade process. Blocks underneath these recent ones may show unconfirmed status during upgrade.
-  - **Status 5/12: Still pending testing on beta network**
-- [ ] CHT4: Attempt triggering fork resolution on an already confirmed block and monitor elections to ensure they aren't started for that block (ideally an older one that someone without confirmation height enabled wouldn't be trying to trigger an election for)
-  - **Status 5/12: At least one successful validation of this case has been done, additional tests are welcome**
-
-Helpful metrics to capture:
-- [ ] CHM1: Start upgrade and note start time, immediately publish a new block on a new account and poll account_info for it repeatedly until you see confirmation_height value appear - this is roughly the confirmation height upgrade time. CLI command `nano_node --debug_cemented_block_count` can also be used to see how far along the confirmed block count is vs. total block count
-  - **Status 5/12: Various upgrades have been done, waiting on reported times for upgrade completion**
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| CHT1 | :heavy_check_mark: Complete | Verifying RPC commands responsive during upgrade period (confirmation height setting of initial long chains occurs in background so shouldn't interrupt RPC, will take a while so confirmation height values may not show up for a while) | **5/12: Confirmation height updates ongoing and completed for various nodes with no reported cases of impacts to RPC responsiveness** |
+| CHT2 | Additional tests desired | Requests to RPC block_confirm with already confirmed blocks will still include that block in confirmation_history and through the callback | **5/12: At least one successful validation of this case has been done, additional tests are welcome** |
+| CHT3 | Additional tests needed | Requests to block_info and blocks_info should return confirmed true for recently confirmed blocks even during confirmation height upgrade process. Blocks underneath these recent ones may show unconfirmed status during upgrade. | **5/12: Still pending testing on beta network** |
+| CHT4 | Additional tests desired | Attempt triggering fork resolution on an already confirmed block and monitor elections to ensure they aren't started for that block (ideally an older one that someone without confirmation height enabled wouldn't be trying to trigger an election for) | **5/12: At least one successful validation of this case has been done, additional tests are welcome** |
+| CHM1 | Waiting for reports | Start upgrade and note start time, immediately publish a new block on a new account and poll account_info for it repeatedly until you see confirmation_height value appear - this is roughly the confirmation height upgrade time. CLI command `nano_node --debug_cemented_block_count` can also be used to see how far along the confirmed block count is vs. total block count | **5/12: Various upgrades have been done, waiting on reported times for upgrade completion** |
 
 **Dynamic PoW and Prioritization**
 
-Items to test:
-- [ ] DPT1: Spam the network and attempt to saturate it
-  - **Status 5/12: Saturation has been achieved with ~50+ TPS multi-account spam, additional tests still desired**
-- [ ] DPT2: For low-powered nodes, try publishing some blocks and watch for work values increasing during saturation
-  - **Status 5/12: Tests have indicated active difficulty does increase, potential changes to the algorithm controlling this are being reviewed, may be included in RC 3 if approved**
-- [ ] DPT3: Create conditions that would cause blocks to fail confirmation in less than 5 seconds, trigger some sends (noting work values) and then watch for node to do rework and republish the block with new work value after ~ 5s
-  - Conditions to slow confirmations could be created with saturating the network with spam or possibly setting a high online_weight_quorum value in config.json
-  - **Status 5/12: Rework has been inconsistently seen and needs additional validation. Changes to the handling of rework may also be included in RC 3, TBD**
-
-Helpful metrics to capture:
-- [ ] DPM1: Capture average work values using the active_difficulty RPC
-  - **Status 5/12: Average work values have been captured and monitored, but behavior may be changed with RC 3 and if so, would make more tests desirable**
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| DPT1 | Additional tests desired | Spam the network and attempt to saturate it | **5/12: Saturation has been achieved with ~50+ TPS multi-account spam, additional tests still desired** |
+| DPT2 | Needs testing in RC 3 | For low-powered nodes, try publishing some blocks and watch for work values increasing during saturation | **5/12: Tests have indicated active difficulty does increase, changes to the algorithm controlling this will be included in RC 3 for further testing** |
+| DPT3 | Needs testing in RC 3 | Create conditions that would cause blocks to fail confirmation in less than 5 seconds, trigger some sends (noting work values) and then watch for node to do rework and republish the block with new work value after ~ 5s. Conditions to slow confirmations could be created with saturating the network with spam or possibly setting a high `online_weight_quorum`/`online_weight_minimum` value in config.json | **5/12: Rework is being updated and needs further testing in RC 3** |
+| DPM1 | Needs testing in RC 3 | Capture average work values using the active_difficulty RPC | **5/12: Average work values have been captured and monitored, but behavior may be changed with RC 3 and if so, would make more tests desirable** |
 
 **Websocket support**
 
-Items to test:
-- [X] WST1: Configure node to use the websocket callbacks and spam network with a known set of pre-calculated blocks
-  - **Status 5/12: Multiple cases of websocket setups completed and functioning**
-
-Helpful metrics to capture:
-- [ ] WSM1: Collect all callbacks from websocket to compare against known spam blocks sent out for any potential gaps
-  - **Status 5/12: Comparison of websocket to callback for validating full block capture has been attempted but so far is inconclusive, additional testing desired**
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| WST1 | :heavy_check_mark: Complete | Configure node to use the websocket callbacks and spam network with a known set of pre-calculated blocks | **5/12: Multiple cases of websocket setups completed and functioning** |
+| WSM1 | Additional tests desired | Collect all callbacks from websocket to compare against known spam blocks sent out for any potential gaps | **5/12: Comparison of websocket to callback for validating full block capture has been attempted but so far is inconclusive, additional testing desired** |
 
 
 **Nano_ prefix**
 
-Items to test:
-- [ ] NPT1: Any services integrating should verify they can properly handle nano_ prefix addresses
-  - **Status 5/12: All services continue to be encouraged to setup a beta node and test with their systems**
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| NPT1 | Continued testing | Any services integrating should verify they can properly handle nano_ prefix addresses | **5/12: All services continue to be encouraged to setup a beta node and test with their systems** |
 
 **New RPC process**
 
-Items to test:
-- [X] RPT1: Verify RPC is responsive and doesn't spawn new process with default configuration  - verify RPC is responsive to calls, including heavy usage
-  - **Status 5/12: In process RPC observed behaving as expected with RC 2 build**
-- [ ] RPT2: Update RPC configuration for child process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage
-  - **Status 5/12: Child process RPC being used in some testing, still collecting validation of expected behavior**
-- [ ] RPT3: Update RPC configuration for out of node process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage
-  - **Status 5/12: Out of node process RPC being used in some testing, still collecting validation of expected behavior**
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| RPT1 | :heavy_check_mark: Complete | Verify RPC is responsive and doesn't spawn new process with default configuration  - verify RPC is responsive to calls, including heavy usage | **5/12: In process RPC observed behaving as expected with RC 2 build** |
+| RPT2 | Additional testing desired | Update RPC configuration for child process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/12: Child process RPC being used in some testing, still collecting validation of expected behavior** |
+| RPT3 | Additional testing desired | Update RPC configuration for out of node process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/12: Out of node process RPC being used in some testing, still collecting validation of expected behavior** |
 
 **Confirmation times**
-- [ ] RPM1: Keep tracking confirmation times as the vote_generator delay was removed, likely helping reduce confirmation times during lower TPS situations
-  - **Status 5/12: Confirmation times continually tracked on beta network. Under low network volume confirmation times under 0.2s, rising higher under saturation. Continued monitoring is desirable.**
+
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| RPM1 | Additional tests desired | Keep tracking confirmation times as the vote_generator delay was removed, likely helping reduce confirmation times during lower TPS situations | **5/12: Confirmation times continually tracked on beta network. Under low network volume confirmation times under 0.2s, rising higher under saturation. Continued monitoring is desirable.** |
 
 **Fast bootstrap**
-- [ ] FBT1: Attempt bootstrapping from scratch using `--fast_bootstrap` option and report times and final ledger file size (NOTE: using this option doesn't clear unchecked)
-  - **Status 5/12: Additional data for fast bootstrap times and resulting ledger file sizes is desired**
+
+| Item | Status | Details | Updates |
+|------|--------|---------|---------|
+| FBT1 | Additional tests desired | Attempt bootstrapping from scratch using `--fast_bootstrap` option and report times and final ledger file size (NOTE: using this option doesn't clear unchecked) | **5/12: Additional data for fast bootstrap times and resulting ledger file sizes is desired** |
 
 **Other notes**
 * TCP is not currently enabled with V19 RC1 as the channels for certain message types are still be established - testing for TCP will be a focus for V19 RC2+
