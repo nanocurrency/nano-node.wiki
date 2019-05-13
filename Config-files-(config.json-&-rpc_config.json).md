@@ -22,7 +22,6 @@
             "network_node_id_handshake": "false", // Track node_id messages
             "node_lifetime_tracing": "false",
             "insufficient_work": "true",
-            "log_rpc": "true", // Track RPC your node execute
             "bulk_pull": "false", // Bootstrap related logging
             "work_generation_time": "true",
             "log_to_cerr": "false",
@@ -66,6 +65,16 @@
         "allow_local_peers": "false", // To allow local host peering
         "signature_checker_threads": "1", // Number of threads to use for verifying signatures
         "unchecked_cutoff_time": "14400" // Number of seconds unchecked entry survives before being cleaned
+        "tcp_client_timeout": "5",
+        "tcp_server_timeout": "30",
+        "pow_sleep_interval": "0", // The amount to sleep after each batch of POW calculations. Reduces max CPU usage at the expensive of a longer work generation time.
+        "external_address": "::",
+        "external_port": "0",
+        "websocket": {
+            "enable": "false",
+            "address": "::1",
+            "port": "7078"
+        },
         "ipc": { // For more details about these options see the IPC section of the wiki: https://github.com/nanocurrency/nano-node/wiki/IPC
             "tcp": {
                 "enable": "false",
@@ -73,7 +82,9 @@
                 "io_timeout": "15"
             },
             "local": {
+                "version": "1",
                 "enable": "false",
+                "allow_unsafe": "false",
                 "path": "\/tmp\/nano",
                 "io_timeout": "15"
             }
