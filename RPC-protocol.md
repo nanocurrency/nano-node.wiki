@@ -54,6 +54,8 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
 * Delegators
     * [Delegators](#delegators)
     * [Delegators count](#delegators-count) 
+* Diagnostics
+    * [Database txn tracker](#database-txn-tracker)
 * Frontiers
     * [Frontiers](#frontiers)
     * [Frontier count](#frontier-count)
@@ -1237,6 +1239,53 @@ Response:
   "account": "xrb_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7"  
 }
 ```  
+## Database txn tracker
+_v19.0+_
+NOTE: This call is for debug purposes only and results vary with Operating system and build options.  
+Returns a list of open database transactions which are equal or greater than the `min_read_time` or `min_write_time` for reads and read-writes respectively.  
+Request:  
+```
+{
+  "action": "database_txn_tracker",
+  "min_read_time" : "1000"
+  "min_write_time" : "0"
+}
+```
+Response (This was on Windows/Debug):  
+```
+{
+    "txn_tracking": [
+        {
+            "thread": "Blck processing",  // Which thread held the transaction
+            "time_held_open": "2",        // Seconds the transaction has currently been held open for
+            "write": "true",              // If true it is a write lock, otherwise false.
+            "stacktrace": [
+                ...
+                {
+                    "name": "nano::mdb_store::tx_begin_write",
+                    "address": "00007FF7142C5F86",
+                    "source_file": "c:\\users\\wesley\\documents\\raiblocks\\nano\\node\\lmdb.cpp",
+                    "source_line": "825"
+                },
+                {
+                    "name": "nano::block_processor::process_batch",
+                    "address": "00007FF714121EEA",
+                    "source_file": "c:\\users\\wesley\\documents\\raiblocks\\nano\\node\\blockprocessor.cpp",
+                    "source_line": "243"
+                },
+                {
+                    "name": "nano::block_processor::process_blocks",
+                    "address": "00007FF71411F8A6",
+                    "source_file": "c:\\users\\wesley\\documents\\raiblocks\\nano\\node\\blockprocessor.cpp",
+                    "source_line": "103"
+                },
+                ...
+            ]
+        }
+        ....
+    ]
+}
+```
 
 ## Frontiers  
 Returns a list of pairs of account and block hash representing the head block starting at **account** up to **count**  
