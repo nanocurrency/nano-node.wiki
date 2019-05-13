@@ -79,14 +79,16 @@
             }
         },
     },
+    "rpc_enable": "true", // Enable (in-process or child process) or disable RPC. Out of process rpc servers can still be used if launched manually.
     "rpc": {
         "enable_sign_hash": "true",
         "max_work_generate_difficulty": "ffffffffc0000000",
         "version": "1",
-        "rpc_path": "C:\\Users\\Wesley\\Documents\\raiblocks\\build\\Debug\\nano_rpc.exe", // if rpc_in_process is false this points to the nano_rpc executable which is run out of process
-        "rpc_in_process": "true" // Whether the rpc server is run as part of the nano_node process (if true rpc_path not used)
+        "child_process": {
+            "enable": "false" // Whether the rpc server is run as a child process rather than in-process
+            "rpc_path": "C:\\Users\\Wesley\\Documents\\raiblocks\\build\\Debug\\nano_rpc.exe", // The nano_rpc executable  to run if enabled.
+        }
     },
-    "rpc_enable": "true", // Enable (in-process or child process) or disable RPC (Out of process rpc servers can still be used if launched manually)
     "opencl_enable": "false", // Enable GPU hashing
     "opencl": {
         "platform": "0", // Platform ID
@@ -105,9 +107,11 @@
     "max_json_depth": "20" // prevent JSON overflow. Default recommended
     "version": "1",
     "max_request_size": "33554432",
-    "io_threads": "8", // Number of threads listening to RPC requests 
-    "ipc_port": "46000",       // Must match port in ipc -> tcp of node config file (only used with child/out of process RPC)
-    "num_ipc_connections": "8" // Max number of connections with nano_node (only used with child/out of process RPC)
+    "process": {
+        "io_threads": "8", // Number of threads listening to RPC requests 
+        "ipc_port": "46000", // Must match port in ipc -> tcp of node config file
+        "num_ipc_connections": "8" // Max number of connections with nano_node (io_threads in config.json should be at least this number)
+    }
 }
 ```
 
