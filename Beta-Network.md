@@ -72,7 +72,7 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 | RPT3 | :heavy_check_mark: Complete | Update RPC configuration for out of node process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/14: Testing looks good** |
 | RPT4 | Additional testing needed | Test that `--network` and `data_path` command line arguments are transferred correctly to `nano_rpc` when used as child/out of process RPC. | |
 | RPT5 | Additional testing needed | Use an incorrect `rpc_path` in `config.json` and confirm that an appropriate error message is displayed. | |
-| RPT6 | **5/14: Testing looks good** | Spam many RPC requests (don't wait to response) with low numbers of `io_threads`, confirm node is still responsive after. | |
+| RPT6 | :heavy_check_mark: Complete | Spam many RPC requests (don't wait to response) with low numbers of `io_threads`, confirm node is still responsive after. | |
 
 **Confirmation times**
 
