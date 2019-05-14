@@ -68,8 +68,8 @@ Anyone attempting to upgrade to V19 from versions earlier than V18 will see a lo
 | Item | Status | Details | Updates |
 |------|--------|---------|---------|
 | RPT1 | :heavy_check_mark: Complete | Verify RPC is responsive and doesn't spawn new process with default configuration  - verify RPC is responsive to calls, including heavy usage | **5/12: In process RPC observed behaving as expected with RC 2 build** |
-| RPT2 | Additional testing desired | Update RPC configuration for child process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/12: Child process RPC being used in some testing, still collecting validation of expected behavior** |
-| RPT3 | Additional testing desired | Update RPC configuration for out of node process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/12: Out of node process RPC being used in some testing, still collecting validation of expected behavior** |
+| RPT2 | :heavy_check_mark: Complete | Update RPC configuration for child process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/14: Testing looks good** |
+| RPT3 | :heavy_check_mark: Complete | Update RPC configuration for out of node process setups per https://github.com/nanocurrency/nano-node/pull/1874 - verify RPC is responsive to calls, including heavy usage | **5/14: Testing looks good** |
 | RPT4 | Additional testing needed | Test that `--network` and `data_path` command line arguments are transferred correctly to `nano_rpc` when used as child/out of process RPC. | |
 | RPT5 | Additional testing needed | Use an incorrect `rpc_path` in `config.json` and confirm that an appropriate error message is displayed. | |
 | RPT6 | Additional testing needed | Spam many RPC requests (don't wait to response) with low numbers of `io_threads`, confirm node is still responsive after. | |
