@@ -1,1 +1,1 @@
-Details now available at: https://docs.nano.org/running-a-node/configuration/
+Details are now available at: https://docs.nano.org/running-a-node/configuration/
