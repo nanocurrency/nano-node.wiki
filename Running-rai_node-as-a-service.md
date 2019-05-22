@@ -1,1 +1,1 @@
-[Moved](https://github.com/nanocurrency/nano-node/wiki/Running-nano_node-as-a-service)
+Details are now available at: https://docs.nano.org/integration-guides/advanced/#running-nano-as-a-service
