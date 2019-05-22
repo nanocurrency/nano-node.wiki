@@ -1,1 +1,1 @@
-[Moved](https://github.com/nanocurrency/nano-node/wiki/Nano-folder)
+Details are now available at: https://docs.nano.org/running-a-node/docker-management/#nano-folder
