@@ -12,12 +12,8 @@ To check a specific subset of tests, gtest filtering can be used (with optional 
 `./core_test --gtest_filter=confirmation_height.single`  
 `./rpc_test --gtest_filter=rpc.*`
 
-`load_test` - Launches many nodes and checks sending/receiving works. This script is written in rust, so it requires an additional rust installation. Using the default debug build (change as appropriate) and replace to paths of `nano_node` and `nano_rpc` binary:  
-```
-cd load-tester
-cargo build
-./target/debug/nano-load-tester ../build/Debug/nano_node ../build/Debug/nano_rpc -s 150
-```  
+`load_test` - Launches many nodes and checks sending/receiving works with simultaneous calls. Example to use  
+`./load-test -s 150`
 
 ## Sanitiziers
 Nano supports 3 different CMake sanitizer options: `NANO_ASAN_INT`, `NANO_TSAN` and `NANO_ASAN`. They cannot be used in conjunction with each other
