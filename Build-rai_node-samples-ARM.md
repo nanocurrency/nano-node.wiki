@@ -1,1 +1,1 @@
-[Moved](https://github.com/nanocurrency/nano-node/wiki/Build-nano_node-samples-ARM)
+Details are now available at: https://docs.nano.org/integration-guides/build-options/
