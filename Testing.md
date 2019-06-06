@@ -20,7 +20,7 @@ Nano supports 3 different CMake sanitizer options: `NANO_ASAN_INT`, `NANO_TSAN` 
 
 ### Thread sanitizer
 Use `-DNANO_TSAN=ON` as an extra CMake option. When using the clang compiler this should be all that is necessary. When using gcc however the following environment variable should be set:   
-`export TSAN=OPTIONS="suppressions=../tsan_suppressions"`  
+`export TSAN_OPTIONS="suppressions=../tsan_suppressions"`  
 `tsan_suppressions` should be a path to the file in the root nano directory. You must set this or see a lot of errors relating to the `mdb` library. The reason it is not needed with clang is that it supports `-fsanitize-blacklist` compiler option which we use with `tsan_clang_blacklist` via CMake.
 
 ### Address sanitizer
