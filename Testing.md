@@ -27,10 +27,5 @@ Use `-DNANO_TSAN=ON` as an extra CMake option. When using the clang compiler thi
 Use the CMake variable `-DNANO_ASAN=ON` or `-DNANO_ASAN_INT=ON` before running a nano executable
 
 ## Valgrind
-Valgrind can be used to find other issues such as memory leaks. In order to run LMDB under Valgrind, the maximum map size must be smaller than half your available RAM, it is necessary to replace map_size with a much smaller value than the 128GB it is currently. e.g change the default argument in `nano/node/lmdb.hpp`:  
-`mdb_env (bool &, boost::filesystem::path const &, int max_dbs = 128, size_t map_size = 128ULL * 1024 * 1024 * 1024);`  
-to  
-`mdb_env (bool &, boost::filesystem::path const &, int max_dbs = 128, size_t map_size = 128ULL * 1024 * 256);`
-
-Then run valgrind (there are many options available):   
+Valgrind can be used to find other issues such as memory leaks. We have a valgrind suppressions file to remove some warnings. Valgrind can be run like so (there are many options available):   
 `valgrind --leak-check=full --track-origins=yes --suppressions=../valgrind.supp ./core_test`
