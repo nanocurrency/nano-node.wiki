@@ -1,1 +1,1 @@
-Details are now available at: https://docs.nano.org/protocol-design/overview/
+Details are now available at: https://docs.nano.org/protocol-design/introduction/
