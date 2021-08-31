@@ -6,6 +6,7 @@ IPC 2.0 was added here: https://github.com/nanocurrency/nano-node/pull/2487 and 
 
 - [RPC 2.0 Forum post summarizes](https://forum.nano.org/t/rpc-2-0-refactor/110) - need to migrate this to [RPC 2.0 issue](https://github.com/nanocurrency/nano-node/issues/2467) with sub-tasks
 
+
 ## Authentication
 
 From cryptocode:
