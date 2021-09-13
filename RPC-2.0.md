@@ -2,6 +2,9 @@
 
 IPC 2.0 was added here: https://github.com/nanocurrency/nano-node/pull/2487 and established the framework for building a new RPC 2.0 on top. Plans for needed RPC changes were gathered.
 
+## Current state notes
+From cryptocode: https://gist.github.com/cryptocode/b1ab2ef321df5e7ecf6b29cef0d387e8
+
 ## RPC 2.0 changes identified
 
 - [RPC 2.0 Forum post summarizes](https://forum.nano.org/t/rpc-2-0-refactor/110) - need to migrate this to [RPC 2.0 issue](https://github.com/nanocurrency/nano-node/issues/2467) with sub-tasks
